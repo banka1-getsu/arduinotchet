@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Программирование микроконтроллеров: отчёт по практике</title>
+<meta name="description" content="Проекты на Arduino: видео сборки, модели в Tinkercad, код и PDF-отчёты.">
+<meta name="theme-color" content="#66877f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#top" aria-label="В начало">
+    <span class="brand-dot"></span>Практика Arduino
+  </a>
+  <nav aria-label="Разделы">
+    <a href="#method">Методика</a>
+    <a href="#projects">Проекты</a>
+    <a href="#app">О приложении</a>
+    <a href="#report">Полный отчёт</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-text">
+      <h1 id="siteTitle">Программирование микроконтроллеров</h1>
+      <p class="lead" id="siteSubtitle"></p>
+      <p class="who"><strong id="siteStudent"></strong><span id="siteGroup"></span></p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#projects">Смотреть проекты</a>
+        <a class="btn" id="heroReport" href="#report">Полный отчёт</a>
+      </div>
+    </div>
+    <figure class="strip" aria-label="Анимация: мяч бежит по шести светодиодам, как в проекте «Пинг-понг»">
+      <div class="leds" aria-hidden="true">
+        <span class="led edge"></span><span class="led"></span><span class="led"></span>
+        <span class="led"></span><span class="led"></span><span class="led edge"></span>
+      </div>
+      <div class="pins" aria-hidden="true">
+        <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span>
+      </div>
+      <figcaption>Мяч идёт по пинам 6–11, как в игре «Пинг-понг»</figcaption>
+    </figure>
+  </section>
+
+  <section id="method" class="block">
+    <h2>Методика выполнения</h2>
+    <ol class="steps" id="steps"></ol>
+  </section>
+
+  <section id="projects" class="block">
+    <h2>Проекты и практические работы</h2>
+    <p class="section-note">Нажми на карточку, чтобы открыть видео, описание, код и отчёт.</p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="app" class="block">
+    <h2>Алгоритм разработки приложения</h2>
+    <div class="app-cols">
+      <div>
+        <h3>Платформа</h3>
+        <p>Приложение написано как обычный сайт: HTML, CSS и JavaScript без сторонних библиотек. Редактор: Visual Studio Code. Сайт открывается в любом браузере и размещается на бесплатном хостинге.</p>
+        <h3>Основные вкладки</h3>
+        <ul class="plain">
+          <li><strong>Методика</strong>: порядок выполнения каждой работы.</li>
+          <li><strong>Практические работы</strong>: карточки проектов.</li>
+          <li><strong>Видео</strong>: сборка на конструкторе и модель в Tinkercad.</li>
+          <li><strong>Описание</strong>: цель, схема подключения, алгоритм, таблица элементов.</li>
+          <li><strong>Код</strong>: скетч с подсветкой и кнопкой копирования.</li>
+          <li><strong>Отчёт</strong>: PDF внутри страницы и ссылка на скачивание.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Этапы разработки</h3>
+        <ol class="flow">
+          <li>Собрать все материалы в одну папку: отчёты, видео, схемы.</li>
+          <li>Перевести отчёты в PDF, сжать видео до 720p.</li>
+          <li>Описать проекты в файле <code>data.js</code>: названия, пути к файлам, текст, код.</li>
+          <li>Сверстать страницу в <code>index.html</code> и оформить её в <code>style.css</code>.</li>
+          <li>Написать <code>app.js</code>: он строит карточки и окно проекта из данных.</li>
+          <li>Проверить на компьютере и телефоне, опубликовать и добавить ссылку в отчёт.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="report" class="block">
+    <h2>Полный отчёт</h2>
+    <div id="fullReportBox"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span id="footText"></span>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <div class="dlg-head">
+    <h2 id="dlgTitle"></h2>
+    <button class="close" id="dlgClose" aria-label="Закрыть">Закрыть</button>
+  </div>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="dlg-body" id="dlgBody"></div>
+</dialog>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
